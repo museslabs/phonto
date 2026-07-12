@@ -2,14 +2,31 @@
 
 use std::path::Path;
 
-/// Persist the path of the wallpaper being played to `~/.cache/phonto/current`
-/// so other tools (e.g. hyprlock) can read it. Best effort: errors are ignored.
-pub fn write_current(path: &str) {
-    let Ok(home) = std::env::var("HOME") else {
-        return;
-    };
-    let cache_dir = Path::new(&home).join(".cache/phonto");
-    if std::fs::create_dir_all(&cache_dir).is_ok() {
-        let _ = std::fs::write(cache_dir.join("current"), path);
-    }
+use anyhow::Context;
+use serde::Serialize;
+
+const CACHE_PATH: &str = ".cache/phonto";
+
+#[derive(Serialize)]
+struct Current<'a> {
+    path: &'a str,
+    shader: Option<&'a str>,
+}
+
+/// Persist the path of the wallpaper being played, and its shader, to
+/// `~/.cache/phonto/current.json` so other tools (e.g. hyprlock) can reuse them.
+pub fn write_current(path: &str, shader: Option<&str>) -> anyhow::Result<()> {
+    let home = std::env::var("HOME")?;
+    let cache_dir = Path::new(&home).join(CACHE_PATH);
+
+    std::fs::create_dir_all(&cache_dir)
+        .context(format!("could not create cache dir {CACHE_PATH}"))?;
+
+    std::fs::write(
+        cache_dir.join("current.json"),
+        serde_json::to_string(&Current { path, shader })?,
+    )
+    .context("could not create current.json")?;
+
+    Ok(())
 }
