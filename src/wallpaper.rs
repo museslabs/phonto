@@ -56,7 +56,7 @@ fn is_wallpaper(path: &Path) -> bool {
     is_video || (procedural::SUPPORTED && procedural::is_procedural_shader_file(path))
 }
 
-#[cfg(all(test, target_os = "linux"))]
+#[cfg(all(test, any(target_os = "linux", target_os = "freebsd")))]
 mod tests {
     use super::*;
 

@@ -276,7 +276,7 @@ fn resolve_id(id: &str, aliases: &[Alias]) -> anyhow::Result<String> {
             .clone()
             .with_context(|| format!("alias `{id}` has no `macos = \"...\"` entry"));
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     {
         return alias
             .wayland

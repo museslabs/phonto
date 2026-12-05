@@ -90,7 +90,7 @@ pub struct SearchPath {
 #[derive(Debug, Deserialize)]
 pub struct Alias {
     pub name: String,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     #[serde(default)]
     pub wayland: Option<String>,
     #[cfg(target_os = "macos")]
@@ -121,7 +121,7 @@ impl Display {
 /// that pause the wallpaper while they cover it. Only macOS reads it.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
-#[cfg_attr(target_os = "linux", allow(dead_code))]
+#[cfg_attr(any(target_os = "linux", target_os = "freebsd"), allow(dead_code))]
 pub struct PauseBehind {
     #[serde(default)]
     pub on_battery: Option<Behind>,
@@ -212,7 +212,7 @@ pub struct Config {
     #[serde(default, rename = "action")]
     pub actions: Vec<ActionCommand>,
     #[serde(default)]
-    #[cfg_attr(target_os = "linux", allow(dead_code))]
+    #[cfg_attr(any(target_os = "linux", target_os = "freebsd"), allow(dead_code))]
     pub pause_behind: PauseBehind,
 }
 

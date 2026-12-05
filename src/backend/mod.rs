@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 use anyhow::Context;
 
 use crate::config::{ActionCommand, InputCommand, Location};
@@ -12,7 +12,7 @@ use crate::scale::ScaleMode;
 pub struct RunOptions {
     pub pause: PauseMode,
     pub scale: ScaleMode,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     pub layer: wayland::LayerMode,
     /// Draw one procedural wallpaper across all outputs, as one desktop.
     pub span: bool,
@@ -63,14 +63,14 @@ pub trait Backend {
     fn dump(self, request: DumpRequest) -> anyhow::Result<()>;
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub mod wayland;
 
 #[cfg(target_os = "macos")]
 pub mod macos;
 
 /// The backend for the platform phonto was built for.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub type Platform = wayland::WaylandBackend;
 #[cfg(target_os = "macos")]
 pub type Platform = macos::MacosBackend;
@@ -80,11 +80,11 @@ pub type Platform = macos::MacosBackend;
 #[derive(Debug)]
 pub struct BackendOptions {
     /// Path to a GLSL fragment shader file.
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     pub shader: Option<String>,
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub fn create(options: BackendOptions) -> anyhow::Result<Platform> {
     let shader = options
         .shader
