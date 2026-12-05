@@ -72,7 +72,7 @@
               description = cargoToml.description;
               homepage = "https://github.com/museslabs/phonto";
               license = licenses.gpl3Plus;
-              platforms = platforms.linux ++ platforms.darwin;
+              platforms = platforms.linux ++ platforms.freebsd ++ platforms.darwin;
               maintainers = with lib.maintainers; [ lonerOrz ];
               mainProgram = "phonto";
             };

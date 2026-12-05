@@ -310,7 +310,7 @@ impl Pointer {
     /// Forgets the presses that no frame and no action took yet, when a
     /// pause ends. Otherwise a press from the pause lands on the first frame,
     /// minutes late, and runs its action then.
-    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+    #[cfg_attr(not(any(target_os = "linux", target_os = "freebsd")), allow(dead_code))]
     pub fn forget_clicks(&mut self) {
         self.presses.clear();
         self.clicked = false;
@@ -318,7 +318,7 @@ impl Pointer {
 
     /// The place of the pointer while it is over the wallpaper, as a
     /// fraction of `area` from the bottom left.
-    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+    #[cfg_attr(not(any(target_os = "linux", target_os = "freebsd")), allow(dead_code))]
     pub fn hover(&self, area: [f64; 4]) -> Option<[f64; 2]> {
         if !self.inside {
             return None;
