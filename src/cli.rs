@@ -367,7 +367,7 @@ pub struct RenderArgs {
     /// (vec2, surface size in pixels).
     #[cfg(target_os = "linux")]
     #[arg(long, value_name = "PATH")]
-    shader: Option<String>,
+    pub shader: Option<String>,
 }
 
 impl RenderArgs {

@@ -41,7 +41,14 @@ fn play(args: cli::PlayArgs, yt_dlp: cli::YtDlpArgs) -> anyhow::Result<()> {
 
     // Per-display playback has no single "current" path, so skip the cache.
     if let plan::Playback::Mirror(path) = &playback {
-        state::write_current(path);
+        #[cfg(target_os = "linux")]
+        let shader = args.render.shader.as_deref();
+        #[cfg(not(target_os = "linux"))]
+        let shader = None;
+
+        if let Err(err) = state::write_current(path, shader) {
+            log::warn!("failed to update playback cache: {err:#}");
+        }
     }
 
     let options = backend::RunOptions {
