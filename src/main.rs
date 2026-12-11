@@ -54,7 +54,7 @@ fn play(args: cli::PlayArgs, yt_dlp: cli::YtDlpArgs) -> anyhow::Result<()> {
     let options = backend::RunOptions {
         pause: args.power.pause_mode(),
         scale: args.render.scale,
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         layer: args.render.layer,
         span: args.render.span,
         #[cfg(target_os = "macos")]

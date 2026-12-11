@@ -353,7 +353,7 @@ pub struct RenderArgs {
     pub scale: ScaleMode,
 
     /// Which layer shell layer to render on (Linux/Wayland only).
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     #[arg(long, value_enum, default_value_t = crate::backend::wayland::LayerMode::Background)]
     pub layer: crate::backend::wayland::LayerMode,
 
@@ -365,7 +365,7 @@ pub struct RenderArgs {
     /// Path to a GLSL fragment shader file to apply. The shader receives
     /// `u_tex` (sampler2D), `v_uv` (vec2), and optionally `u_resolution`
     /// (vec2, surface size in pixels).
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     #[arg(long, value_name = "PATH")]
     pub shader: Option<String>,
 }
@@ -373,7 +373,7 @@ pub struct RenderArgs {
 impl RenderArgs {
     pub fn backend_options(&self) -> BackendOptions {
         BackendOptions {
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "freebsd"))]
             shader: self.shader.clone(),
         }
     }
@@ -443,7 +443,7 @@ pub struct DumpArgs {
     #[arg(short, long, value_name = "OUT.png")]
     pub out: PathBuf,
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     #[arg(long, value_name = "PATH")]
     shader: Option<String>,
 
@@ -460,7 +460,7 @@ impl DumpArgs {
     /// `dump` reads its own `--shader`, not the top-level one.
     pub fn backend_options(&self) -> BackendOptions {
         BackendOptions {
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "freebsd"))]
             shader: self.shader.clone(),
         }
     }
